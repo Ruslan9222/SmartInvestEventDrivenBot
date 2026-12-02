@@ -5,11 +5,14 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:postgresql://localhost:5433/smart-invest-event-driven-bot
-    username: user
-    password: user
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:smart-invest-event-driven-bot}
+    username: ${DB_USER:user}
+    password: ${DB_PASSWORD:user}
   jpa:
     hibernate:
       ddl-auto: none
   liquibase:
-    enabled: false
+    enabled: true
+    change-log: classpath:changelog/db.changelog-master.yaml
+    database-change-log-table: user_databasechangelog
+    database-change-log-lock-table: user_databasechangeloglock

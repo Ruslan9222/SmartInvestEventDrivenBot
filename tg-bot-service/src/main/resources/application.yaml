@@ -1,8 +1,42 @@
+server:
+  port: 8083
+
 spring:
   application:
-    name: TgBotService
+    name: tg-bot-service
+  config:
+    import: optional:file:.env[.properties]
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:tg-bot-group}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: "by.ruslan.radzevich.commons.*"
 
 telegram:
   bot:
-    name: SmartInvestProject_bot
-    token: 8819761490:AAE_FLLuFQnt45cunL6HIop9osam5MqdWvQ
+    username: ${TELEGRAM_BOT_USERNAME:SmartInvestProject_bot}
+    token: ${TELEGRAM_BOT_TOKEN}
+    default-currency: usd
+
+core-service:
+  url: ${CORE_SERVICE_URL:${CRYPTO_SERVICE_URL:http://localhost:8081}}
+
+market-data-service:
+  url: ${MARKET_DATA_SERVICE_URL:http://localhost:8082}
+
+user-service:
+  url: ${USER_SERVICE_URL:http://localhost:8084}
+
+kafka:
+  topic:
+    price-alerts: price-alerts
+
+logging:
+  level:
+    root: INFO
+    by.ruslan.radzevich: DEBUG
+    org.apache.kafka: WARN

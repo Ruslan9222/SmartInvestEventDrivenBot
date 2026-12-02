@@ -1,1 +1,33 @@
-spring.application.name=MarketDataService
+server:
+  port: 8082
+
+spring:
+  application:
+    name: market-data-service
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 30000
+
+coingecko:
+  api:
+    base-url: https://api.coingecko.com/api/v3
+    connect-timeout: 5000
+    read-timeout: 10000
+
+logging:
+  level:
+    root: INFO
+    by.ruslan.radzevich: DEBUG
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

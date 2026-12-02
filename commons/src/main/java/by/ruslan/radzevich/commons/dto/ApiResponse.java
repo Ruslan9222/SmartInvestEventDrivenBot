@@ -1,33 +1,18 @@
 package by.ruslan.radzevich.commons.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ApiResponse<T> {
-
-    private boolean success;
-    private T data;
-    private String errorMessage;
-
+public record ApiResponse<T>(
+    boolean success,
+    T data,
+    String errorMessage
+) {
     public static <T> ApiResponse<T> ok(T data) {
-        return ApiResponse.<T>builder()
-                .success(true)
-                .data(data)
-                .build();
+        return new ApiResponse<>(true, data, null);
     }
 
     public static <T> ApiResponse<T> error(String message) {
-        return ApiResponse.<T>builder()
-                .success(false)
-                .errorMessage(message)
-                .build();
+        return new ApiResponse<>(false, null, message);
     }
 }

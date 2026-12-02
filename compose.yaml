@@ -38,6 +38,20 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
 
+  kafka-init:
+    image: apache/kafka:3.8.1
+    container_name: smart-invest-event-driven-bot-kafka-init
+    depends_on:
+      - kafka
+    entrypoint: [ '/bin/sh', '-c' ]
+    command: |
+      "
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list
+      echo 'Creating Kafka topics...'
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic price-alerts --partitions 3 --replication-factor 1
+      echo 'Topics created successfully!'
+      "
+
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
     container_name: smart-invest-event-driven-bot-kafka-ui
@@ -48,7 +62,29 @@ services:
     environment:
       KAFKA_CLUSTERS_0_NAME: smart-invest-event-driven-bot
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+  redis:
+    image: redis:7-alpine
+    container_name: smart-invest-event-driven-bot-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: smart-invest-event-driven-bot-redis-insight
+    depends_on:
+      - redis
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis-insight-data:/data
+
 
 volumes:
   postgres-data:
   kafka-data:
+  redis-insight-data:

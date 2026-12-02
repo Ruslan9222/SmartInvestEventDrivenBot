@@ -1,0 +1,22 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: tg-bot-test-group
+      auto-offset-reset: earliest
+
+telegram:
+  bot:
+    username: testBot
+    token: 123456:TEST_TOKEN
+    default-currency: usd
+
+crypto-service:
+  url: http://localhost:8081
+
+user-service:
+  url: http://localhost:8084
+
+kafka:
+  topic:
+    price-alerts: price-alerts

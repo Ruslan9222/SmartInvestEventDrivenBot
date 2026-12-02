@@ -4,12 +4,48 @@ server:
 spring:
   application:
     name: core-service
+
   datasource:
-    url: jdbc:postgresql://localhost:5433/smart-invest-event-driven-bot
-    username: user
-    password: user
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:smart-invest-event-driven-bot}
+    username: ${DB_USER:user}
+    password: ${DB_PASSWORD:user}
+
   jpa:
     hibernate:
       ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
   liquibase:
-    enabled: false
+    enabled: true
+    change-log: classpath:changelog/db.changelog-master.yaml
+    database-change-log-table: core_databasechangelog
+    database-change-log-lock-table: core_databasechangeloglock
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+services:
+  market-data:
+    url: ${MARKET_DATA_SERVICE_URL:http://localhost:8082}
+
+kafka:
+  topic:
+    price-alerts: price-alerts
+
+alert:
+  check-interval-ms: 30000
+
+logging:
+  level:
+    root: INFO
+    by.ruslan.radzevich: DEBUG
+    org.apache.kafka: WARN
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

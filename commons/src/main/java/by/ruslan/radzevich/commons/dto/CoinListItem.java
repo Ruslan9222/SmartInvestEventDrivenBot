@@ -1,11 +1,10 @@
 package by.ruslan.radzevich.commons.dto;
 
-import lombok.Data;
+public record CoinListItem(
 
-@Data
-public class CoinListItem {
+    String id,
+    String symbol,
+    String name) {
 
-    private String id;
-    private String symbol;
-    private String name;
+
 }

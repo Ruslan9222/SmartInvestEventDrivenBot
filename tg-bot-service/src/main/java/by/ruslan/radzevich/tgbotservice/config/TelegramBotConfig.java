@@ -1,5 +1,6 @@
-package by.ruslan.radzevich.tgbotservice.bot;
+package by.ruslan.radzevich.tgbotservice.config;
 
+import by.ruslan.radzevich.tgbotservice.telegram.CryptoHelperBot;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
@@ -7,12 +8,12 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
 @Configuration
-public class BotConfig {
+public class TelegramBotConfig {
 
     @Bean
-    public TelegramBotsApi telegramBotsApi(SmartInvestBot smartInvestBot) throws TelegramApiException {
+    public TelegramBotsApi telegramBotsApi(CryptoHelperBot cryptoHelperBot) throws TelegramApiException {
         TelegramBotsApi botsApi = new TelegramBotsApi(DefaultBotSession.class);
-        botsApi.registerBot(smartInvestBot);
+        botsApi.registerBot(cryptoHelperBot);
         return botsApi;
     }
 }
