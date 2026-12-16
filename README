@@ -21,7 +21,7 @@
 * Брокер сообщений: Apache Kafka  + Kafka UI
 * Межсервисное взаимодействие: Spring HTTP Interfaces и события Kafka
 * База данных и миграции: PostgreSQL 16, Liquibase
-* Кэширование и документация: Caffeine Cache, SpringDoc OpenAPI (Swagger)
+* Кэширование и документация: Reddis Cache, SpringDoc OpenAPI (Swagger)
 * Telegram API: TelegramBots
 * Инфраструктура: Docker, Docker Compose
 
