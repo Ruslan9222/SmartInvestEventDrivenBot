@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.coreservice.alert;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.CoinPriceDto;
 import by.ruslan.radzevich.commons.event.PriceAlertEvent;
 import by.ruslan.radzevich.coreservice.client.MarketDataClient;
@@ -41,7 +41,7 @@ public class PriceMonitorScheduler {
                 .collect(Collectors.joining(","));
 
             try {
-                ApiResponse<List<CoinPriceDto>> response = marketDataClient.getPrices(coinIds,
+                ApiResponseDto<List<CoinPriceDto>> response = marketDataClient.getPrices(coinIds,
                     currency);
                 if (response == null || !response.success() || response.data() == null
                     || response.data().isEmpty()) {

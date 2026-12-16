@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.userservice.api;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.UserDto;
 import by.ruslan.radzevich.userservice.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,7 +21,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ApiResponse<UserDto> register(
+    public ApiResponseDto<UserDto> register(
         @RequestParam long chatId,
         @RequestParam(required = false) Long telegramUserId,
         @RequestParam(required = false) String username,
@@ -30,16 +30,16 @@ public class UserController {
 
         UserDto user = userService.registerOrUpdate(
             chatId, telegramUserId, username, firstName, lastName);
-        return ApiResponse.ok(user);
+        return ApiResponseDto.ok(user);
     }
 
     @GetMapping("/by-chat/{chatId}")
-    public ApiResponse<UserDto> getByChatId(@PathVariable long chatId) {
-        return ApiResponse.ok(userService.getByChatId(chatId));
+    public ApiResponseDto<UserDto> getByChatId(@PathVariable long chatId) {
+        return ApiResponseDto.ok(userService.getByChatId(chatId));
     }
 
     @GetMapping("/{userId}")
-    public ApiResponse<UserDto> getById(@PathVariable String userId) {
-        return ApiResponse.ok(userService.getById(userId));
+    public ApiResponseDto<UserDto> getById(@PathVariable String userId) {
+        return ApiResponseDto.ok(userService.getById(userId));
     }
 }

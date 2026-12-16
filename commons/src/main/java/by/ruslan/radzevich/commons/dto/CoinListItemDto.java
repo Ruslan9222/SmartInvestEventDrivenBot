@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.commons.dto;
 
-public record CoinListItem(
+public record CoinListItemDto(
 
     String id,
     String symbol,

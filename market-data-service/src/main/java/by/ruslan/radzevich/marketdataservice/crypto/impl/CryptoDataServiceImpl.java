@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.marketdataservice.crypto.impl;
 
-import by.ruslan.radzevich.commons.dto.CoinListItem;
+import by.ruslan.radzevich.commons.dto.CoinListItemDto;
 import by.ruslan.radzevich.commons.dto.CoinMarketDto;
 import by.ruslan.radzevich.commons.dto.CoinPriceDto;
 import by.ruslan.radzevich.marketdataservice.client.CoinGeckoClient;
@@ -50,8 +50,8 @@ public class CryptoDataServiceImpl implements CryptoDataService {
 
     @Override
     @Cacheable(value = "coinsList")
-    public List<CoinListItem> searchCoins(String query) {
-        List<CoinListItem> all = coinGeckoClient.getCoinsList();
+    public List<CoinListItemDto> searchCoins(String query) {
+        List<CoinListItemDto> all = coinGeckoClient.getCoinsList();
         if (all == null) return Collections.emptyList();
         String q = query.toLowerCase();
         return all.stream()

@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.tgbotservice.client;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.UserDto;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -12,15 +12,15 @@ import org.springframework.web.service.annotation.PostExchange;
 public interface UserHttpClient {
 
     @PostExchange("/api/v1/users/register")
-    ApiResponse<UserDto> register(@RequestParam("chatId") long chatId,
+    ApiResponseDto<UserDto> register(@RequestParam("chatId") long chatId,
         @RequestParam(value = "telegramUserId", required = false) Long telegramUserId,
         @RequestParam(value = "username", required = false) String username,
         @RequestParam(value = "firstName", required = false) String firstName,
         @RequestParam(value = "lastName", required = false) String lastName);
 
     @GetExchange("/api/v1/users/{userId}")
-    ApiResponse<UserDto> getById(@PathVariable("userId") String userId);
+    ApiResponseDto<UserDto> getById(@PathVariable("userId") String userId);
 
     @GetExchange("/api/v1/users/by-chat/{chatId}")
-    ApiResponse<UserDto> getByChatId(@PathVariable("chatId") long chatId);
+    ApiResponseDto<UserDto> getByChatId(@PathVariable("chatId") long chatId);
 }

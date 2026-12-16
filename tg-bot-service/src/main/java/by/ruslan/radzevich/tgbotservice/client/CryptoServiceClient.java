@@ -1,7 +1,7 @@
 package by.ruslan.radzevich.tgbotservice.client;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
-import by.ruslan.radzevich.commons.dto.CreateAlertRequest;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
+import by.ruslan.radzevich.commons.dto.CreateAlertRequestDto;
 import by.ruslan.radzevich.commons.dto.PriceAlertDto;
 import by.ruslan.radzevich.commons.dto.WatchlistItemDto;
 import java.util.List;
@@ -17,34 +17,34 @@ import org.springframework.web.service.annotation.PostExchange;
 public interface CryptoServiceClient {
 
     @PostExchange("/api/v1/alerts")
-    ApiResponse<PriceAlertDto> createAlert(@RequestBody CreateAlertRequest request);
+    ApiResponseDto<PriceAlertDto> createAlert(@RequestBody CreateAlertRequestDto request);
 
     @GetExchange("/api/v1/alerts")
-    ApiResponse<List<PriceAlertDto>> getAlerts(@RequestParam("userId") String userId);
+    ApiResponseDto<List<PriceAlertDto>> getAlerts(@RequestParam("userId") String userId);
 
     @DeleteExchange("/api/v1/alerts/{alertId}")
-    ApiResponse<Boolean> deleteAlert(
+    ApiResponseDto<Boolean> deleteAlert(
         @PathVariable("alertId") String alertId,
         @RequestParam("userId") String userId
     );
 
     @PostExchange("/api/v1/watchlist")
-    ApiResponse<WatchlistItemDto> addToWatchlist(
+    ApiResponseDto<WatchlistItemDto> addToWatchlist(
         @RequestParam("userId") String userId,
         @RequestParam("coinId") String coinId
     );
 
     @DeleteExchange("/api/v1/watchlist")
-    ApiResponse<Boolean> removeFromWatchlist(
+    ApiResponseDto<Boolean> removeFromWatchlist(
         @RequestParam("userId") String userId,
         @RequestParam("coinId") String coinId
     );
 
     @GetExchange("/api/v1/watchlist")
-    ApiResponse<List<WatchlistItemDto>> getWatchlist(@RequestParam("userId") String userId);
+    ApiResponseDto<List<WatchlistItemDto>> getWatchlist(@RequestParam("userId") String userId);
 
     @GetExchange("/api/v1/watchlist/check")
-    ApiResponse<Boolean> isInWatchlist(
+    ApiResponseDto<Boolean> isInWatchlist(
         @RequestParam("userId") String userId,
         @RequestParam("coinId") String coinId
     );

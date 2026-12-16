@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.coreservice.controller;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.WatchlistItemDto;
 import by.ruslan.radzevich.coreservice.watchlist.WatchlistService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,22 +22,22 @@ public class WatchlistController {
     private final WatchlistService watchlistService;
 
     @PostMapping
-    public ApiResponse<WatchlistItemDto> addCoin(@RequestParam String userId, @RequestParam String coinId) {
-        return ApiResponse.ok(watchlistService.addCoin(userId, coinId));
+    public ApiResponseDto<WatchlistItemDto> addCoin(@RequestParam String userId, @RequestParam String coinId) {
+        return ApiResponseDto.ok(watchlistService.addCoin(userId, coinId));
     }
 
     @DeleteMapping
-    public ApiResponse<Boolean> removeCoin(@RequestParam String userId, @RequestParam String coinId) {
-        return ApiResponse.ok(watchlistService.removeCoin(userId, coinId));
+    public ApiResponseDto<Boolean> removeCoin(@RequestParam String userId, @RequestParam String coinId) {
+        return ApiResponseDto.ok(watchlistService.removeCoin(userId, coinId));
     }
 
     @GetMapping
-    public ApiResponse<List<WatchlistItemDto>> getWatchlist(@RequestParam String userId) {
-        return ApiResponse.ok(watchlistService.getWatchlist(userId));
+    public ApiResponseDto<List<WatchlistItemDto>> getWatchlist(@RequestParam String userId) {
+        return ApiResponseDto.ok(watchlistService.getWatchlist(userId));
     }
 
     @GetMapping("/check")
-    public ApiResponse<Boolean> isInWatchlist(@RequestParam String userId, @RequestParam String coinId) {
-        return ApiResponse.ok(watchlistService.isInWatchlist(userId, coinId));
+    public ApiResponseDto<Boolean> isInWatchlist(@RequestParam String userId, @RequestParam String coinId) {
+        return ApiResponseDto.ok(watchlistService.isInWatchlist(userId, coinId));
     }
 }

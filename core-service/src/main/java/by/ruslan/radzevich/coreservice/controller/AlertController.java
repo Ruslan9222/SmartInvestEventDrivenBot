@@ -1,8 +1,8 @@
 package by.ruslan.radzevich.coreservice.controller;
 
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
-import by.ruslan.radzevich.commons.dto.CreateAlertRequest;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
+import by.ruslan.radzevich.commons.dto.CreateAlertRequestDto;
 import by.ruslan.radzevich.commons.dto.PriceAlertDto;
 import by.ruslan.radzevich.coreservice.alert.PriceAlertService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,25 +31,25 @@ public class AlertController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<PriceAlertDto> createAlert(@Valid @RequestBody CreateAlertRequest request) {
-        return ApiResponse.ok(priceAlertService.createAlert(request));
+    public ApiResponseDto<PriceAlertDto> createAlert(@Valid @RequestBody CreateAlertRequestDto request) {
+        return ApiResponseDto.ok(priceAlertService.createAlert(request));
     }
 
     @GetMapping
-    public ApiResponse<List<PriceAlertDto>> getAlerts(@RequestParam String userId) {
-        return ApiResponse.ok(priceAlertService.getAlertsByUserId(userId));
+    public ApiResponseDto<List<PriceAlertDto>> getAlerts(@RequestParam String userId) {
+        return ApiResponseDto.ok(priceAlertService.getAlertsByUserId(userId));
     }
 
     @DeleteMapping("/{alertId}")
-    public ResponseEntity<ApiResponse<Void>> deleteAlert(
+    public ResponseEntity<ApiResponseDto<Void>> deleteAlert(
         @PathVariable String alertId,
         @RequestParam String userId) {
         boolean deleted = priceAlertService.deleteAlert(alertId, userId);
         if (!deleted) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Alert not found or not owned by user"));
+                .body(ApiResponseDto.error("Alert not found or not owned by user"));
         }
-        return ResponseEntity.ok(ApiResponse.ok(null));
+        return ResponseEntity.ok(ApiResponseDto.ok(null));
     }
 }
 

@@ -1,8 +1,8 @@
 package by.ruslan.radzevich.tgbotservice.telegram;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.CoinMarketDto;
-import by.ruslan.radzevich.commons.dto.CreateAlertRequest;
+import by.ruslan.radzevich.commons.dto.CreateAlertRequestDto;
 import by.ruslan.radzevich.commons.dto.PriceAlertDto;
 import by.ruslan.radzevich.commons.dto.UserDto;
 import by.ruslan.radzevich.commons.dto.WatchlistItemDto;
@@ -97,7 +97,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         User from = update.getMessage().getFrom();
 
         try {
-            ApiResponse<UserDto> resp = registerUser(chatId, from);
+            ApiResponseDto<UserDto> resp = registerUser(chatId, from);
             if (resp == null || resp.data() == null) {
                 sendPlain(chatId, "⚠️ Ошибка регистрации. Попробуйте позже.");
                 return;
@@ -116,7 +116,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         int messageId = cb.getMessage().getMessageId();
 
         try {
-            ApiResponse<UserDto> resp = registerUser(chatId, cb.getFrom());
+            ApiResponseDto<UserDto> resp = registerUser(chatId, cb.getFrom());
             if (resp == null || resp.data() == null) {
                 answerCallback(cb.getId(), "⚠️ Ошибка. Попробуйте позже.");
                 return;
@@ -141,8 +141,8 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         }
     }
 
-    private ApiResponse<UserDto> registerUser(long chatId, User from) {
-        Long telegramUserId = from != null ? from.getId().longValue() : null;
+    private ApiResponseDto<UserDto> registerUser(long chatId, User from) {
+        Long telegramUserId = from != null ? from.getId() : null;
         String username = from != null ? from.getUserName() : null;
         String firstName = from != null ? from.getFirstName() : null;
         String lastName = from != null ? from.getLastName() : null;
@@ -153,7 +153,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         String userId, String coinId, boolean adding) {
         try {
             if (adding) {
-                ApiResponse<WatchlistItemDto> resp = cryptoService.addToWatchlist(userId, coinId);
+                ApiResponseDto<WatchlistItemDto> resp = cryptoService.addToWatchlist(userId, coinId);
                 if (resp != null && resp.data() != null) {
                     answerCallback(callbackId, "⭐ " + fmt.cap(coinId) + " добавлен в избранное");
                 } else {
@@ -161,7 +161,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
                     return;
                 }
             } else {
-                ApiResponse<Boolean> resp = cryptoService.removeFromWatchlist(userId, coinId);
+                ApiResponseDto<Boolean> resp = cryptoService.removeFromWatchlist(userId, coinId);
                 if (resp != null && Boolean.TRUE.equals(resp.data())) {
                     answerCallback(callbackId, "☆ " + fmt.cap(coinId) + " удалён из избранного");
                 } else {
@@ -245,7 +245,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
             }
         }
         String cur = getCur(chatId);
-        ApiResponse<List<CoinMarketDto>> resp = marketDataClient.getTopCoins(cur, limit);
+        ApiResponseDto<List<CoinMarketDto>> resp = marketDataClient.getTopCoins(cur, limit);
         List<CoinMarketDto> coins = resp != null ? resp.data() : null;
         if (coins == null || coins.isEmpty()) {
             sendPlain(chatId, "Не удалось получить данные. Попробуйте позже.");
@@ -261,7 +261,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
     }
 
     private void handleWatchlistWithButtons(long chatId, String userId) {
-        ApiResponse<List<WatchlistItemDto>> resp = cryptoService.getWatchlist(userId);
+        ApiResponseDto<List<WatchlistItemDto>> resp = cryptoService.getWatchlist(userId);
         List<WatchlistItemDto> items = resp != null ? resp.data() : null;
 
         if (items == null || items.isEmpty()) {
@@ -272,7 +272,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         String coinIds = items.stream().map(WatchlistItemDto::coinId)
             .collect(Collectors.joining(","));
         String cur = getCur(chatId);
-        ApiResponse<List<CoinMarketDto>> pricesResp = marketDataClient.getCoinMarkets(coinIds, cur);
+        ApiResponseDto<List<CoinMarketDto>> pricesResp = marketDataClient.getCoinMarkets(coinIds, cur);
         List<CoinMarketDto> coins = pricesResp != null ? pricesResp.data() : null;
 
         if (coins == null || coins.isEmpty()) {
@@ -292,7 +292,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
 
     private String handleAddToWatchlist(String userId, String coinId) {
         try {
-            ApiResponse<WatchlistItemDto> resp = cryptoService.addToWatchlist(userId, coinId);
+            ApiResponseDto<WatchlistItemDto> resp = cryptoService.addToWatchlist(userId, coinId);
             if (resp != null && resp.data() != null) {
                 return fmt.formatFavAddedHtml(coinId);
             }
@@ -304,7 +304,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
 
     private String handleRemoveFromWatchlist(String userId, String coinId) {
         try {
-            ApiResponse<Boolean> resp = cryptoService.removeFromWatchlist(userId, coinId);
+            ApiResponseDto<Boolean> resp = cryptoService.removeFromWatchlist(userId, coinId);
             if (resp != null && Boolean.TRUE.equals(resp.data())) {
                 return fmt.formatFavRemovedHtml(coinId);
             }
@@ -316,7 +316,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
 
     private Set<String> getWatchlistCoinIds(String userId) {
         try {
-            ApiResponse<List<WatchlistItemDto>> resp = cryptoService.getWatchlist(userId);
+            ApiResponseDto<List<WatchlistItemDto>> resp = cryptoService.getWatchlist(userId);
             if (resp != null && resp.data() != null) {
                 return new HashSet<>(resp.data().stream().map(WatchlistItemDto::coinId).toList());
             }
@@ -331,7 +331,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
             return "Пример: `/price bitcoin ethereum`";
         }
         String cur = getCur(chatId);
-        ApiResponse<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(
+        ApiResponseDto<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(
             String.join(",", args), cur);
         return fmt.formatCoinPriceInfo(resp != null ? resp.data() : null, cur);
     }
@@ -356,7 +356,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
 
         try {
             String lastArg = args[args.length - 1];
-            String secondLastArg = args.length >= 2 ? args[args.length - 2] : null;
+            String secondLastArg = args[args.length - 2];
 
             if (secondLastArg != null && (secondLastArg.equalsIgnoreCase("above")
                                           || secondLastArg.equalsIgnoreCase("below"))) {
@@ -385,9 +385,9 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         }
 
         String cur = getCur(chatId);
-        AlertDirection alertDir = direction != null ? AlertDirection.valueOf(direction) : null;
-        ApiResponse<PriceAlertDto> resp = cryptoService.createAlert(
-            new CreateAlertRequest(userId, chatId, coinId, target, alertDir, cur)
+        AlertDirection alertDir = AlertDirection.valueOf(direction);
+        ApiResponseDto<PriceAlertDto> resp = cryptoService.createAlert(
+            new CreateAlertRequestDto(userId, chatId, coinId, target, alertDir, cur)
         );
 
 
@@ -403,10 +403,10 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
 
     private String determineAlertDirection(String coinId, BigDecimal targetPrice, String currency) {
         try {
-            ApiResponse<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(coinId,
+            ApiResponseDto<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(coinId,
                 currency);
             if (resp != null && resp.data() != null && !resp.data().isEmpty()) {
-                BigDecimal currentPrice = resp.data().get(0).currentPrice();
+                BigDecimal currentPrice = resp.data().getFirst().currentPrice();
                 if (currentPrice != null) {
                     return currentPrice.compareTo(targetPrice) < 0 ? "ABOVE" : "BELOW";
                 }
@@ -418,7 +418,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
     }
 
     private void handleAlertsWithButtons(long chatId, String userId) {
-        ApiResponse<List<PriceAlertDto>> resp = cryptoService.getAlerts(userId);
+        ApiResponseDto<List<PriceAlertDto>> resp = cryptoService.getAlerts(userId);
         List<PriceAlertDto> alerts = resp != null ? resp.data() : null;
 
         if (alerts == null || alerts.isEmpty()) {
@@ -431,7 +431,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
     private void handleDeleteAlertCallback(String callbackId, long chatId, int messageId,
         String userId, String alertId) {
         try {
-            ApiResponse<Boolean> resp = cryptoService.deleteAlert(alertId, userId);
+            ApiResponseDto<Boolean> resp = cryptoService.deleteAlert(alertId, userId);
             if (resp != null && Boolean.TRUE.equals(resp.data())) {
                 answerCallback(callbackId, "✅ Алерт удалён");
                 rebuildAlertsMessage(chatId, messageId, userId);
@@ -445,7 +445,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
     }
 
     private void rebuildAlertsMessage(long chatId, int messageId, String userId) {
-        ApiResponse<List<PriceAlertDto>> resp = cryptoService.getAlerts(userId);
+        ApiResponseDto<List<PriceAlertDto>> resp = cryptoService.getAlerts(userId);
         List<PriceAlertDto> alerts = resp != null ? resp.data() : null;
 
         if (alerts == null || alerts.isEmpty()) {
@@ -462,7 +462,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         if (args.length == 0) {
             return "Пример: `/deletealert abc12345`";
         }
-        ApiResponse<Boolean> resp = cryptoService.deleteAlert(args[0], userId);
+        ApiResponseDto<Boolean> resp = cryptoService.deleteAlert(args[0], userId);
         boolean ok = resp != null && Boolean.TRUE.equals(resp.data());
         return ok ? "✅ Алерт `" + fmt.esc(args[0]) + "` удалён\\." : "Алерт не найден\\.";
     }
@@ -471,7 +471,7 @@ public class CryptoHelperBot extends TelegramLongPollingBot {
         if (!text.startsWith("/") && !text.contains(" ")) {
             String cur = getCur(chatId);
             try {
-                ApiResponse<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(
+                ApiResponseDto<List<CoinMarketDto>> resp = marketDataClient.getCoinMarkets(
                     text.toLowerCase(), cur);
                 if (resp != null && resp.data() != null && !resp.data().isEmpty()) {
                     return fmt.formatCoinPriceInfo(resp.data(), cur);

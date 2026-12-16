@@ -1,7 +1,7 @@
 package by.ruslan.radzevich.marketdataservice.controller;
 
-import by.ruslan.radzevich.commons.dto.ApiResponse;
-import by.ruslan.radzevich.commons.dto.CoinListItem;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
+import by.ruslan.radzevich.commons.dto.CoinListItemDto;
 import by.ruslan.radzevich.commons.dto.CoinMarketDto;
 import by.ruslan.radzevich.commons.dto.CoinPriceDto;
 import by.ruslan.radzevich.marketdataservice.crypto.CryptoDataService;
@@ -22,41 +22,41 @@ public class CryptoController {
     private final CryptoDataService cryptoDataService;
 
     @GetMapping("/prices")
-    public ApiResponse<List<CoinPriceDto>> getPrices(
+    public ApiResponseDto<List<CoinPriceDto>> getPrices(
             @RequestParam(defaultValue = "bitcoin,ethereum") String ids,
             @RequestParam(defaultValue = "usd") String currency) {
-        return ApiResponse.ok(cryptoDataService.getPrices(ids, currency));
+        return ApiResponseDto.ok(cryptoDataService.getPrices(ids, currency));
     }
 
     @GetMapping("/top")
-    public ApiResponse<List<CoinMarketDto>> getTopCoins(
+    public ApiResponseDto<List<CoinMarketDto>> getTopCoins(
             @RequestParam(defaultValue = "usd") String currency,
             @RequestParam(defaultValue = "10") int limit,
             @RequestParam(defaultValue = "1") int page) {
-        return ApiResponse.ok(cryptoDataService.getTopCoins(currency, Math.max(1, Math.min(limit, 250)), page));
+        return ApiResponseDto.ok(cryptoDataService.getTopCoins(currency, Math.max(1, Math.min(limit, 250)), page));
     }
 
     @GetMapping("/markets")
-    public ApiResponse<List<CoinMarketDto>> getCoinMarkets(
+    public ApiResponseDto<List<CoinMarketDto>> getCoinMarkets(
             @RequestParam(defaultValue = "bitcoin,ethereum") String ids,
             @RequestParam(defaultValue = "usd") String currency) {
-        return ApiResponse.ok(cryptoDataService.getCoinMarkets(ids, currency));
+        return ApiResponseDto.ok(cryptoDataService.getCoinMarkets(ids, currency));
     }
 
     @GetMapping("/search")
-    public ApiResponse<List<CoinListItem>> searchCoins(@RequestParam String query) {
-        return ApiResponse.ok(cryptoDataService.searchCoins(query));
+    public ApiResponseDto<List<CoinListItemDto>> searchCoins(@RequestParam String query) {
+        return ApiResponseDto.ok(cryptoDataService.searchCoins(query));
     }
 
     @GetMapping("/currencies")
-    public ApiResponse<List<String>> getSupportedCurrencies() {
-        return ApiResponse.ok(cryptoDataService.getSupportedCurrencies());
+    public ApiResponseDto<List<String>> getSupportedCurrencies() {
+        return ApiResponseDto.ok(cryptoDataService.getSupportedCurrencies());
     }
 
     @GetMapping("/health")
-    public ApiResponse<String> health() {
+    public ApiResponseDto<String> health() {
         return cryptoDataService.isApiAvailable()
-                ? ApiResponse.ok("CoinGecko API is available")
-                : ApiResponse.error("CoinGecko API is not reachable");
+                ? ApiResponseDto.ok("CoinGecko API is available")
+                : ApiResponseDto.error("CoinGecko API is not reachable");
     }
 }

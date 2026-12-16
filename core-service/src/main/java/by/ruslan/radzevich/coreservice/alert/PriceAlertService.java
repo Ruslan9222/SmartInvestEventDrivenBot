@@ -1,6 +1,6 @@
 package by.ruslan.radzevich.coreservice.alert;
 
-import by.ruslan.radzevich.commons.dto.CreateAlertRequest; // проверьте ваш пакет
+import by.ruslan.radzevich.commons.dto.CreateAlertRequestDto; // проверьте ваш пакет
 import by.ruslan.radzevich.commons.dto.PriceAlertDto;
 import java.time.Instant;
 import java.util.List;
@@ -17,7 +17,7 @@ public class PriceAlertService {
     private final PriceAlertRepository repository;
 
     @Transactional
-    public PriceAlertDto createAlert(CreateAlertRequest request) {
+    public PriceAlertDto createAlert(CreateAlertRequestDto request) {
         PriceAlert alert = PriceAlert.builder()
             .userId(request.userId())
             .chatId(request.chatId())

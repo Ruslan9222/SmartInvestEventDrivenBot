@@ -1,7 +1,7 @@
 package by.ruslan.radzevich.marketdataservice.client.impl;
 
 
-import by.ruslan.radzevich.commons.dto.CoinListItem;
+import by.ruslan.radzevich.commons.dto.CoinListItemDto;
 import by.ruslan.radzevich.commons.dto.CoinMarketDto;
 import by.ruslan.radzevich.marketdataservice.client.CoinGeckoClient;
 import java.util.List;
@@ -65,7 +65,7 @@ public class CoinGeckoClientImpl implements CoinGeckoClient {
     }
 
     @Override
-    public List<CoinListItem> getCoinsList() {
+    public List<CoinListItemDto> getCoinsList() {
         return coinGeckoRestClient.get().uri("/coins/list").retrieve().body(new ParameterizedTypeReference<>() {});
     }
 

@@ -1,5 +1,5 @@
 package by.ruslan.radzevich.tgbotservice.kafka;
-import by.ruslan.radzevich.commons.dto.ApiResponse;
+import by.ruslan.radzevich.commons.dto.ApiResponseDto;
 import by.ruslan.radzevich.commons.dto.UserDto;
 import by.ruslan.radzevich.commons.event.PriceAlertEvent;
 import by.ruslan.radzevich.tgbotservice.client.UserHttpClient;
@@ -24,7 +24,7 @@ public class AlertEventConsumer {
     public void onAlertEvent(PriceAlertEvent event) {
         log.info("Consumed alert: alertId={}, coin={}, userId={}", event.alertId(), event.coinId(), event.userId());
 
-        ApiResponse<UserDto> resp = userService.getById(event.userId());
+        ApiResponseDto<UserDto> resp = userService.getById(event.userId());
         if (resp == null || resp.data() == null || resp.data().chatId() == null) {
             log.warn("User not found for userId={}, skipping notification", event.userId());
             return;
